@@ -202,7 +202,8 @@ public class Login {
                         buttonOk.setEnabled(true);
 
                         manualEnterBtn.setEnabled(true);
-                    }).exceptionally((e) -> {
+                    })
+                    .exceptionally((e) -> {
                         LOG.error("Login failed", e);
                         JOptionPane.showMessageDialog(jFrame, "登录失败，请稍后再试一次", "错误", JOptionPane.ERROR_MESSAGE);
                         statusInfoLabel.setText("登录失败");
@@ -224,7 +225,8 @@ public class Login {
                         roundDataReady = true;
                         buttonOk.setText("获取课程数据");
                         buttonOk.setEnabled(true);
-                    }).exceptionally((e) -> {
+                    })
+                    .exceptionally((e) -> {
                         LOG.error("Failed to get round data", e);
                         JOptionPane.showMessageDialog(jFrame, "选课轮次获取失败", "错误", JOptionPane.ERROR_MESSAGE);
                         statusInfoLabel.setText("登录至 " + user.getUid() + "-" + user.getName() + " | 选课轮次获取失败");

@@ -341,9 +341,12 @@ public class NetworkHelper {
     }
 
     public static List<TeachClass> getTeachClasses(User user, Round round, String courseCode) {
-        final String TEACH_CLASSES_URL = "https://1.tongji.edu.cn/api/electionservice/student/getTeachClass4Limit?roundId=" + round.getRoundData().id() +
-                "&courseCode=" + courseCode + "&studentId=" + user.getUid() +
-                "&calendarId=" + round.getRoundData().calendarId() + "&showCourseCode=false";
+        final String TEACH_CLASSES_URL = "https://1.tongji.edu.cn/api/electionservice/student/getTeachClass4Limit" +
+                "?roundId=" + round.getRoundData().id() +
+                "&courseCode=" + courseCode +
+                "&studentId=" + user.getUid() +
+                "&calendarId=" + round.getRoundData().calendarId() +
+                "&showCourseCode=false";
         try (final HttpClient client = HttpClient.newBuilder().connectTimeout(TIMEOUT).build()) {
             LOG.info("Getting teach classes for course {} in round {}", courseCode, round.getRoundData().id());
             final HttpRequest request = HttpRequest.newBuilder()
