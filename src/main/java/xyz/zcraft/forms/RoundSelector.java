@@ -16,11 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RoundSelector {
-
     private final ArrayList<Round> rounds;
     private final User user;
     private final int calId;
-    private final Object LOCK = new Object();
     private JList<Round> roundList;
     private JButton selectBtn;
     private JButton addRoundByIdBtn;
@@ -70,37 +68,40 @@ public class RoundSelector {
         rounds.add(round);
         initList();
     }
-
+     JDialog dialog;
     public Round showAndGetSelectedRound() {
-        final JDialog dialog = new JDialog((Frame) null, "选择选课轮次", true);
+        dialog = new JDialog((Frame) null, "选择选课轮次", true);
         dialog.setContentPane(rootPane);
         dialog.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
         dialog.pack();
         dialog.setLocationRelativeTo(null);
         dialog.setVisible(true);
 
-        synchronized (LOCK) {
-            try {
-                LOCK.wait();
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
-        dialog.dispose();
-
         return roundList.getSelectedValue();
     }
 
     private void confirmRound(ActionEvent e) {
         if (roundList.getSelectedValue() == null) return;
-
-        synchronized (LOCK) {
-            LOCK.notifyAll();
-        }
+        dialog.dispose();
     }
 
     private void initList() {
+        roundList.setCellRenderer((list, round, _, isSelected, _) -> {
+            JLabel label = new JLabel(round.getRoundData().id() + "/" + round.getRoundData().name());
+
+            if (isSelected) {
+                label.setOpaque(true);
+                label.setBackground(list.getSelectionBackground());
+                label.setForeground(list.getSelectionForeground());
+            } else {
+                label.setOpaque(true);
+                label.setBackground(list.getBackground());
+                label.setForeground(list.getForeground());
+            }
+
+            return label;
+        });
+
         final DefaultListModel<Round> model = new DefaultListModel<>();
         model.addAll(rounds);
         roundList.setModel(model);

@@ -19,6 +19,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -384,7 +385,9 @@ public class ElectRequester {
         }
 
         try {
-            final Path path = Path.of(dialog.getFile());
+            final File[] files = dialog.getFiles();
+            if (files.length == 0) return;
+            final Path path = files[0].toPath();
             final String text = Files.readString(path);
 
             final ElectRequest electRequest = JSONObject.parseObject(text, ElectRequest.class);
