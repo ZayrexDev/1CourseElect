@@ -1,3 +1,5 @@
+
+
 # 1CourseElect
 
 > 同济大学一站式服务平台（1.tongji.edu.cn）自动选课辅助工具
@@ -70,7 +72,7 @@ cd 1CourseElect
 mvn clean package
 
 # 运行
-java -jar target/1CourseElect-1.0-SNAPSHOT.jar
+java -jar target/1CourseElect-1.2.0-jar-with-dependencies.jar
 ```
 
 ### 使用流程
